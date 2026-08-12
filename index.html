@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teleprompter - Nuria Kids | Guion Live Fusión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-pastel: #FFB5C5;
+            --rosa-suave: #FFD1DC;
+            --rosa-claro: #FFE8ED;
+            --azul-pastel: #A8D8EA;
+            --azul-suave: #B8E0F0;
+            --azul-claro: #E8F5FB;
+            --verde-menta: #B5EAD7;
+            --verde-suave: #C8F0E4;
+            --verde-claro: #E8FAF2;
+            --crema: #FFF8E7;
+            --crema-suave: #FFFDF5;
+            --marron: #D4A574;
+            --marron-suave: #E8C9A8;
+            --marron-claro: #F5E6D3;
+            --marron-oscuro: #8B6914;
+            --texto-principal: #5A4A42;
+            --texto-secundario: #7A6A62;
+            --sombra-clay: 
+                8px 8px 20px rgba(139, 105, 20, 0.12),
+                -8px -8px 20px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 5px rgba(255, 255, 255, 0.6),
+                inset -2px -2px 5px rgba(139, 105, 20, 0.08);
+            --sombra-clay-hover:
+                12px 12px 28px rgba(139, 105, 20, 0.18),
+                -12px -12px 28px rgba(255, 255, 255, 0.95),
+                inset 3px 3px 8px rgba(255, 255, 255, 0.7),
+                inset -3px -3px 8px rgba(139, 105, 20, 0.12);
+            --sombra-inset:
+                inset 5px 5px 12px rgba(139, 105, 20, 0.12),
+                inset -5px -5px 12px rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, var(--crema) 0%, var(--rosa-suave) 30%, var(--azul-suave) 70%, var(--verde-suave) 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(255, 253, 245, 0.97);
+            backdrop-filter: blur(15px);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(139, 105, 20, 0.12);
+            border-bottom: 2px solid var(--marron-suave);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        
+        .logo-nk {
+            width: 48px; height: 48px;
+            background: linear-gradient(145deg, var(--rosa-pastel), var(--azul-pastel));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800; font-size: 20px; color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+            box-shadow: var(--sombra-clay);
+            border: 3px solid white;
+        }
+
+        .brand-info { display: flex; flex-direction: column; }
+        .brand-name { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 18px; color: var(--marron-oscuro); }
+        .brand-tagline { font-size: 11px; color: var(--texto-secundario); font-weight: 500; }
+
+        .timer-section { display: flex; align-items: center; gap: 15px; }
+        
+        .timer-box {
+            background: linear-gradient(145deg, var(--verde-menta), var(--verde-suave));
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-clay);
+            text-align: center;
+        }
+        .timer { font-family: 'Quicksand', monospace; font-weight: 700; font-size: 20px; color: var(--texto-principal); }
+        .timer-label { font-size: 10px; color: var(--texto-secundario); font-weight: 600; }
+
+        .speed-control {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--crema);
+            padding: 6px 12px;
+            border-radius: 18px;
+            box-shadow: var(--sombra-clay);
+        }
+        .speed-label { font-size: 11px; font-weight: 600; color: var(--texto-secundario); }
+        .speed-btn {
+            width: 26px; height: 26px;
+            border: none; border-radius: 50%;
+            background: var(--rosa-pastel);
+            color: white; font-weight: 700; font-size: 14px;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .speed-btn:hover { transform: scale(1.1); background: var(--rosa-suave); }
+        .speed-value { font-weight: 700; font-size: 13px; color: var(--marron-oscuro); min-width: 35px; text-align: center; }
+
+        .controls { display: flex; gap: 8px; }
+        .btn-control {
+            width: 40px; height: 40px;
+            border: none; border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-clay);
+        }
+        .btn-control:hover { transform: translateY(-2px) scale(1.05); box-shadow: var(--sombra-clay-hover); }
+        .btn-play { background: linear-gradient(145deg, var(--verde-menta), #9DD3C0); }
+        .btn-pause { background: linear-gradient(145deg, var(--rosa-pastel), #FF9EB0); }
+        .btn-reset { background: linear-gradient(145deg, var(--azul-pastel), #8FCCE0); }
+
+        /* Sidebar */
+        .nav-sidebar {
+            position: fixed; left: 0; top: 75px; bottom: 80px;
+            width: 280px;
+            background: rgba(255, 253, 245, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 15px;
+            overflow-y: auto;
+            z-index: 999;
+            box-shadow: 4px 0 25px rgba(139, 105, 20, 0.1);
+            border-right: 2px solid var(--marron-suave);
+        }
+
+        .nav-title {
+            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 13px;
+            color: var(--marron-oscuro); margin-bottom: 12px;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            padding: 8px 12px;
+            background: linear-gradient(145deg, var(--rosa-suave), var(--crema));
+            border-radius: 12px;
+            box-shadow: var(--sombra-clay);
+        }
+
+        .nav-section { margin-bottom: 6px; }
+        .nav-btn {
+            width: 100%; padding: 10px 12px;
+            border: none; border-radius: 14px;
+            text-align: left;
+            font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;
+            background: var(--crema); color: var(--texto-principal);
+            box-shadow: 3px 3px 8px rgba(139, 105, 20, 0.08), -3px -3px 8px rgba(255, 255, 255, 0.9);
+        }
+        .nav-btn:hover { transform: translateX(4px); box-shadow: 5px 5px 12px rgba(139, 105, 20, 0.12), -5px -5px 12px rgba(255, 255, 255, 0.95); }
+        .nav-btn.active {
+            background: linear-gradient(145deg, var(--rosa-pastel), var(--azul-pastel));
+            color: white;
+            box-shadow: var(--sombra-inset);
+        }
+        .nav-icon { font-size: 15px; }
+        .nav-text { flex: 1; line-height: 1.3; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            margin-top: 75px;
+            padding: 25px;
+            min-height: calc(100vh - 75px);
+        }
+
+        .slide { display: none; animation: slideIn 0.5s ease; }
+        .slide.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .slide-card {
+            background: var(--crema-suave);
+            border-radius: 28px;
+            padding: 35px;
+            box-shadow: var(--sombra-clay);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .slide-header {
+            display: flex; align-items: center; gap: 15px;
+            margin-bottom: 25px; padding-bottom: 18px;
+            border-bottom: 3px dashed var(--marron-suave);
+        }
+
+        .slide-icon {
+            width: 55px; height: 55px;
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px;
+            box-shadow: var(--sombra-clay);
+            flex-shrink: 0;
+        }
+        .slide-icon.pink { background: linear-gradient(145deg, var(--rosa-pastel), var(--rosa-suave)); }
+        .slide-icon.blue { background: linear-gradient(145deg, var(--azul-pastel), var(--azul-suave)); }
+        .slide-icon.green { background: linear-gradient(145deg, var(--verde-menta), var(--verde-suave)); }
+        .slide-icon.cream { background: linear-gradient(145deg, var(--marron-suave), var(--crema)); }
+        .slide-icon.purple { background: linear-gradient(145deg, #D8B5FF, #E8D5FF); }
+        .slide-icon.orange { background: linear-gradient(145deg, #FFD4A3, #FFE4C4); }
+
+        .slide-title-group { flex: 1; }
+        .slide-title { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 22px; color: var(--marron-oscuro); margin-bottom: 4px; }
+        .slide-subtitle { font-size: 13px; color: var(--texto-secundario); font-weight: 500; }
+
+        /* Script Content */
+        .script-content { font-size: 17px; line-height: 1.85; color: var(--texto-principal); }
+
+        .script-block {
+            margin-bottom: 18px;
+            padding: 18px 22px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 18px;
+            box-shadow: inset 2px 2px 6px rgba(139, 105, 20, 0.04), inset -2px -2px 6px rgba(255, 255, 255, 0.9);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .script-block:hover { background: rgba(255, 255, 255, 0.9); transform: translateX(4px); }
+        .script-block::before {
+            content: ''; position: absolute; left: 0; top: 12px; bottom: 12px;
+            width: 4px; border-radius: 2px;
+        }
+        .script-block.pink::before { background: var(--rosa-pastel); }
+        .script-block.blue::before { background: var(--azul-pastel); }
+        .script-block.green::before { background: var(--verde-menta); }
+        .script-block.cream::before { background: var(--marron-suave); }
+        .script-block.purple::before { background: #D8B5FF; }
+
+        .stage-direction {
+            display: inline-block;
+            background: linear-gradient(145deg, var(--marron-suave), var(--crema));
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--marron-oscuro);
+            margin-bottom: 12px;
+            box-shadow: var(--sombra-clay);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(145deg, var(--rosa-suave), var(--crema));
+            padding: 22px;
+            border-radius: 20px;
+            margin: 18px 0;
+            box-shadow: var(--sombra-clay);
+            border-left: 5px solid var(--rosa-pastel);
+        }
+        .highlight-box.blue { background: linear-gradient(145deg, var(--azul-suave), var(--crema)); border-left-color: var(--azul-pastel); }
+        .highlight-box.green { background: linear-gradient(145deg, var(--verde-suave), var(--crema)); border-left-color: var(--verde-menta); }
+        .highlight-box.cream { background: linear-gradient(145deg, var(--marron-suave), var(--crema)); border-left-color: var(--marron); }
+        .highlight-box.purple { background: linear-gradient(145deg, #F0E5FF, var(--crema)); border-left-color: #D8B5FF; }
+
+        .highlight-title { font-weight: 700; font-size: 15px; color: var(--marron-oscuro); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .highlight-text { font-size: 15.5px; line-height: 1.7; }
+
+        .quote-box {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 18px;
+            margin: 15px 0;
+            box-shadow: var(--sombra-clay);
+            border-left: 4px solid var(--rosa-pastel);
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute; top: 5px; left: 12px;
+            font-size: 40px; color: var(--rosa-pastel);
+            font-family: Georgia, serif; line-height: 1;
+        }
+        .quote-text { padding-left: 25px; font-size: 16px; line-height: 1.7; }
+
+        .trick-card {
+            background: linear-gradient(145deg, white, var(--crema));
+            padding: 22px;
+            border-radius: 22px;
+            margin: 18px 0;
+            box-shadow: var(--sombra-clay);
+            border: 2px dashed var(--azul-pastel);
+        }
+        .trick-number {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px;
+            background: linear-gradient(145deg, var(--azul-pastel), var(--azul-suave));
+            border-radius: 50%;
+            font-weight: 800; font-size: 16px; color: white;
+            margin-right: 10px;
+            box-shadow: var(--sombra-clay);
+        }
+        .trick-title { font-weight: 700; font-size: 18px; color: var(--marron-oscuro); display: inline; }
+
+        .level-card {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 18px;
+            margin: 14px 0;
+            box-shadow: var(--sombra-clay);
+            display: flex; align-items: flex-start; gap: 14px;
+        }
+        .level-badge {
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-weight: 700; font-size: 12px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .level-badge.free { background: var(--verde-menta); color: var(--texto-principal); }
+        .level-badge.paid { background: var(--rosa-pastel); color: white; }
+        .level-badge.vip { background: linear-gradient(145deg, #D8B5FF, #B5D8FF); color: var(--texto-principal); }
+        .level-content { flex: 1; }
+        .level-title { font-weight: 700; font-size: 15px; color: var(--marron-oscuro); margin-bottom: 5px; }
+        .level-desc { font-size: 14px; line-height: 1.6; color: var(--texto-secundario); }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 280px; right: 0;
+            background: rgba(255, 253, 245, 0.97);
+            backdrop-filter: blur(12px);
+            padding: 12px 25px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -4px 25px rgba(139, 105, 20, 0.1);
+            border-top: 2px solid var(--marron-suave);
+        }
+
+        .progress-section { flex: 1; display: flex; align-items: center; gap: 15px; margin-right: 20px; }
+        .progress-bar { flex: 1; height: 10px; background: var(--crema); border-radius: 5px; overflow: hidden; box-shadow: var(--sombra-inset); }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--rosa-pastel), var(--azul-pastel), var(--verde-menta)); border-radius: 5px; transition: width 0.5s ease; width: 0%; }
+        .slide-counter { font-weight: 700; color: var(--marron-oscuro); font-size: 13px; white-space: nowrap; }
+
+        .btn-nav {
+            padding: 10px 22px; border: none; border-radius: 22px;
+            font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;
+            box-shadow: var(--sombra-clay);
+        }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: var(--sombra-clay-hover); }
+        .btn-prev { background: linear-gradient(145deg, var(--marron-suave), var(--crema)); color: var(--texto-principal); }
+        .btn-next { background: linear-gradient(145deg, var(--rosa-pastel), var(--azul-pastel)); color: white; }
+
+        /* Final Slide */
+        .final-slide { text-align: center; }
+        .final-icon {
+            width: 90px; height: 90px; margin: 0 auto 25px;
+            background: linear-gradient(145deg, var(--rosa-pastel), var(--azul-pastel), var(--verde-menta));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 45px;
+            box-shadow: var(--sombra-clay);
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+        .final-title { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 28px; color: var(--marron-oscuro); margin-bottom: 15px; }
+        .final-message { font-size: 16px; line-height: 1.8; color: var(--texto-principal); margin-bottom: 25px; max-width: 550px; margin-left: auto; margin-right: auto; }
+
+        .community-box {
+            background: linear-gradient(145deg, var(--verde-suave), var(--crema));
+            padding: 22px;
+            border-radius: 22px;
+            margin: 22px 0;
+            box-shadow: var(--sombra-clay);
+        }
+        .community-title { font-weight: 700; font-size: 18px; color: var(--marron-oscuro); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .community-text { font-size: 15px; line-height: 1.6; color: var(--texto-principal); }
+
+        .social-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+        .social-btn {
+            padding: 10px 16px; border-radius: 18px;
+            text-decoration: none; font-weight: 600; font-size: 13px;
+            display: flex; align-items: center; gap: 6px;
+            transition: all 0.3s ease; box-shadow: var(--sombra-clay);
+        }
+        .social-btn:hover { transform: translateY(-3px); box-shadow: var(--sombra-clay-hover); }
+        .social-btn.tiktok { background: linear-gradient(145deg, #000000, #2a2a2a); color: white; }
+        .social-btn.instagram { background: linear-gradient(145deg, #E4405F, #F77737); color: white; }
+        .social-btn.youtube { background: linear-gradient(145deg, #FF0000, #CC0000); color: white; }
+        .social-btn.email { background: linear-gradient(145deg, var(--azul-pastel), var(--azul-suave)); color: var(--texto-principal); }
+
+        .closing-quote {
+            background: linear-gradient(145deg, var(--rosa-suave), var(--azul-suave), var(--verde-suave));
+            padding: 25px;
+            border-radius: 22px;
+            margin: 22px 0;
+            font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 18px;
+            color: var(--marron-oscuro); line-height: 1.6;
+            box-shadow: var(--sombra-clay);
+        }
+        .closing-quote .emoji { font-size: 24px; }
+
+        .contact-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 18px;
+        }
+        .contact-title { font-weight: 700; color: var(--marron-oscuro); margin-bottom: 12px; font-size: 14px; }
+        .contact-item { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--texto-principal); }
+
+        .signature { margin-top: 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 16px; color: var(--marron-oscuro); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--crema); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--rosa-pastel), var(--azul-pastel)); border-radius: 4px; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-sidebar { width: 240px; }
+            .main-content { margin-left: 240px; }
+            .bottom-nav { left: 240px; }
+        }
+        @media (max-width: 768px) {
+            .nav-sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 15px; margin-top: 70px; }
+            .bottom-nav { left: 0; padding: 10px 15px; }
+            .slide-card { padding: 20px; }
+            .slide-title { font-size: 18px; }
+            .script-content { font-size: 15px; }
+            .header { padding: 10px 15px; }
+            .timer-section { gap: 8px; }
+            .speed-control { display: none; }
+        }
+
+        .section-indicator {
+            position: fixed; top: 75px; right: 15px;
+            background: rgba(255, 253, 245, 0.95);
+            padding: 8px 14px; border-radius: 14px;
+            font-size: 11px; font-weight: 600; color: var(--marron-oscuro);
+            box-shadow: var(--sombra-clay);
+            z-index: 998;
+            max-width: 200px;
+            text-align: right;
+        }
+
+        .emoji { font-size: 1.1em; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-nk">NK</div>
+            <div class="brand-info">
+                <div class="brand-name">Nuria Kids</div>
+                <div class="brand-tagline">Logopedia en casa</div>
+            </div>
+        </div>
+        <div class="timer-section">
+            <div class="timer-box">
+                <div class="timer" id="timer">00:00:00</div>
+                <div class="timer-label">TIEMPO EMISIÓN</div>
+            </div>
+            <div class="speed-control">
+                <span class="speed-label">Vel.</span>
+                <button class="speed-btn" onclick="adjustSpeed(-0.1)">−</button>
+                <span class="speed-value" id="speedValue">1.0x</span>
+                <button class="speed-btn" onclick="adjustSpeed(0.1)">+</button>
+            </div>
+            <div class="controls">
+                <button class="btn-control btn-play" onclick="startTimer()" title="Iniciar">▶</button>
+                <button class="btn-control btn-pause" onclick="pauseTimer()" title="Pausar">⏸</button>
+                <button class="btn-control btn-reset" onclick="resetTimer()" title="Reiniciar">↺</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+        <div class="nav-title">📋 Secciones del Live</div>
+        
+        <div class="nav-section">
+            <button class="nav-btn active" onclick="goToSlide(0)">
+                <span class="nav-icon">🎬</span>
+                <span class="nav-text">Entrada con Energía</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(1)">
+                <span class="nav-icon">💭</span>
+                <span class="nav-text">La Historia de Lucía</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(2)">
+                <span class="nav-icon">💔</span>
+                <span class="nav-text">El Dolor Real</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(3)">
+                <span class="nav-icon">💝</span>
+                <span class="nav-text">Mi Misión</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(4)">
+                <span class="nav-icon">✨</span>
+                <span class="nav-text">Intro a los 3 Trucos</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(5)">
+                <span class="nav-icon">🍽️</span>
+                <span class="nav-text">Truco 1: Plato Tranquilidad</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(6)">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Truco 2: Pausas de Oro</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(7)">
+                <span class="nav-icon">🧭</span>
+                <span class="nav-text">Truco 3: La Brújula</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(8)">
+                <span class="nav-icon">🎁</span>
+                <span class="nav-text">Oferta Escalonada</span>
+            </button>
+        </div>
+        <div class="nav-section">
+            <button class="nav-btn" onclick="goToSlide(9)">
+                <span class="nav-icon">💫</span>
+                <span class="nav-text">Despedida Final</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section Indicator -->
+    <div class="section-indicator" id="sectionIndicator">Entrada con Energía</div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- SLIDE 0: ENTRADA CON ENERGÍA -->
+        <div class="slide active" data-section="Entrada con Energía">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon pink">🎬</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">ENTRADA CON ENERGÍA</div>
+                        <div class="slide-subtitle">Saluda a 2-3 personas según entren</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="script-block pink">
+                        <span class="stage-direction">🎭 ENTRADA CON ENERGÍA</span>
+                        <p>¡Hola, hola familias! <span class="emoji">🙌</span> ¡Qué alegría inmensa veros por aquí un ratito! Veo que ya os vais sumando...</p>
+                    </div>
+                    
+                    <div class="script-block pink">
+                        <p>¡Hola, Laura! ¡Qué tal, Marta, me alegra verte otra vez por aquí! Poneos cómodas, coged un vasito de agua o un café, porque hoy tenemos una charla de esas que marcan un antes y un después.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 1: LA HISTORIA DE LUCÍA -->
+        <div class="slide" data-section="La Historia de Lucía">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon blue">💭</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">LA HISTORIA DE LUCÍA</div>
+                        <div class="slide-subtitle">Cambio de tono: más íntimo y cercano. Habla más despacio.</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="script-block blue">
+                        <span class="stage-direction">🎭 CAMBIO DE TONO - MÁS ÍNTIMO Y CERCANO. HABLA MÁS DESPACIO</span>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Mirad... hoy, antes de entrar en materia clínica o daros consejos, quiero empezar contándoos algo muy personal que me pasó el martes pasado.</p>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Me escribió Lucía, mamá de un peque de 2 años que apenas decía ni "papa". Lucía llevaba meses en esa fase en la que cada comida era una batalla y cada intento de jugar terminaba en frustración.</p>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Me mandó un audio de WhatsApp emocionadísima, con la voz temblando, diciéndome:</p>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <div class="quote-text">¡Nuria, anoche mi hijo dijo su primera palabra!</div>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Y fijaos qué curioso: no fue 'mamá', ni 'papá', ni 'agua'... <strong>¡fue 'MÁS'!</strong> Y lo dijo pidiendo otra cucharada de puré, señalando el plato. Me confesó que se puso a llorar como una magdalena en medio de la cocina, de la pura emoción y del alivio que sintió en ese instante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: EL DOLOR REAL -->
+        <div class="slide" data-section="El Dolor Real">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon purple">💔</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">EL DOLOR REAL</div>
+                        <div class="slide-subtitle">Ponte seria. Toca el dolor.</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="script-block purple">
+                        <span class="stage-direction">🎭 PAUSA - PONTE SERIA - TOCA EL DOLOR</span>
+                    </div>
+                    
+                    <div class="script-block purple">
+                        <p>Pero ¿sabéis qué es lo más triste de la historia de Lucía? Y esto es algo que no me saco de la cabeza...</p>
+                    </div>
+                    
+                    <div class="script-block purple">
+                        <p>Que Lucía llevaba <strong>6 meses enteros</strong> sintiéndose la peor madre del mundo. Se iba a la cama cada noche pensando: <em>"¿Qué estoy haciendo mal? ¿Por qué mi hijo no avanza?"</em></p>
+                    </div>
+                    
+                    <div class="highlight-box cream">
+                        <div class="highlight-title">🏥 LA DESPEDIDA DEL PEDIATRA</div>
+                        <div class="highlight-text">Su pediatra, en la revisión de los 18 meses, le había despachado en cinco minutos diciéndole: <em>"Tranquila, mamá, es niño, ya hablará. No te agobies".</em></div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title">💬 LAS PERLAS DEL ENTORNO</div>
+                        <div class="highlight-text">Y por si fuera poco, su entorno (ya sabéis, con toda su buena intención pero nulo tacto), le soltaba perlitas como: <em>"Es que le consientes todo y por eso no se esfuerza"</em> o la mítica frase de la suegra: <em>"Es que no le hablas suficiente, tienes que estimularle más".</em></div>
+                    </div>
+                    
+                    <div class="script-block purple">
+                        <p>Y ella, sola en casa, se tragaba esa culpa cada noche, sintiendo que le estaba fallando a su hijo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: MI MISIÓN -->
+        <div class="slide" data-section="Mi Misión">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon green">💝</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">MI MISIÓN</div>
+                        <div class="slide-subtitle">Mano en el pecho. Tu misión.</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="script-block green">
+                        <span class="stage-direction">🎭 MANO EN EL PECHO - TU MISIÓN</span>
+                    </div>
+                    
+                    <div class="script-block green">
+                        <p>Familia, si hoy estáis conectadas a este directo... es muy, muy probable que a alguna de vosotras le pase algo parecido. Que os sintáis juzgadas, perdidas o agotadas de buscar respuestas en Google a las 3 de la mañana.</p>
+                    </div>
+                    
+                    <div class="script-block green">
+                        <p>Precisamente por historias como la de Lucía, nació <strong>Nuria Kids</strong>.</p>
+                    </div>
+                    
+                    <div class="highlight-box green">
+                        <div class="highlight-title">🔥 MI MISIÓN GRABADA A FUEGO</div>
+                        <div class="highlight-text">Mi misión como logopeda la tengo grabada a fuego, y es el motor de todo lo que hago:<br><br><strong>Quiero hacer llegar la logopedia... a CADA casa, a CADA bolsillo y a CADA compromiso.</strong></div>
+                    </div>
+                    
+                    <div class="script-block green">
+                        <p>Porque creo firmemente que la salud y el desarrollo de vuestro peque no deberían depender nunca de la lista de espera de la Seguridad Social, ni de si podéis pagar una clínica privada carísima.</p>
+                    </div>
+                    
+                    <div class="script-block green">
+                        <p>Quiero que dejéis de sentiros culpables hoy mismo. Quiero que la logopedia deje de ser <em>"ese sitio médico frío al que vas 45 minutos a la semana"</em> y se convierta en eso que hacéis con amor, de forma natural, en la alfombra de vuestro salón. Porque vosotras, las familias, sois <strong>los mejores terapeutas que vuestros hijos van a tener jamás.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: INTRO A LOS 3 TRUCOS -->
+        <div class="slide" data-section="Intro a los 3 Trucos">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon orange">✨</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">INTRODUCCIÓN A LOS 3 TRUCOS</div>
+                        <div class="slide-subtitle">Sonrisa. Levanta 3 dedos. Sube la energía.</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="script-block">
+                        <span class="stage-direction">🎭 SONRISA - LEVANTA 3 DEDOS - SUBE LA ENERGÍA</span>
+                    </div>
+                    
+                    <div class="script-block">
+                        <p>Y para demostraros que esto es posible, hoy no vengo a venderos milagros ni trucos de magia. Vengo a contaros exactamente, paso a paso, qué hizo Lucía en su casa para que, de repente, llegara esa primera palabra y esa conexión brutal.</p>
+                    </div>
+                    
+                    <div class="script-block">
+                        <p>No tuvo que comprar juguetes caros ni hacer cursos de mil horas. Cambió pequeñas rutinas.</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title">🎯 LOS 3 TRUCOS CLÍNICOS</div>
+                        <div class="highlight-text">Os voy a dar <strong>3 trucos clínicos, facilísimos de aplicar</strong>, para que los probéis esta misma noche. Sacad papel y boli, o simplemente abrid las orejas. <span class="emoji">👂</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: TRUCO 1 -->
+        <div class="slide" data-section="Truco 1: Plato de la Tranquilidad">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon pink">🍽️</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">TRUCO 1: El Plato de la Tranquilidad</div>
+                        <div class="slide-subtitle">Alimentación sin dramas</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="trick-card">
+                        <span class="trick-number">1</span>
+                        <span class="trick-title">El Plato de la Tranquilidad</span>
+                    </div>
+                    
+                    <div class="script-block pink">
+                        <p>Vámonos a la hora de la cena. Ese momento temido. Aparece el brócoli, un trozo de pollo o una textura nueva, y él automáticamente cierra la boca, aparta la cara o directamente se echa a llorar.</p>
+                    </div>
+                    
+                    <div class="script-block pink">
+                        <p>¿Qué hacemos nosotros por puro instinto? Hacemos "el avioncito", le insistimos, le prometemos dibujos si se come una cucharada, o intentamos meterle el puré casi a traición.</p>
+                    </div>
+                    
+                    <div class="highlight-box blue">
+                        <div class="highlight-title">🧠 ¿QUÉ PASA EN SU CEREBRO?</div>
+                        <div class="highlight-text">Que detecta peligro. Su sistema nervioso entra en modo "lucha o huida", se asusta, se estresa... y adivinad qué: <strong>el estómago se cierra físicamente.</strong> Así es imposible que coma y, mucho menos, que aprenda a gestionar una textura nueva.</div>
+                    </div>
+                    
+                    <div class="highlight-box green">
+                        <div class="highlight-title">🎯 EL OBJETIVO DE ESTA NOCHE</div>
+                        <div class="highlight-text"><strong>NO es que coma.</strong> Borrad esa meta. El objetivo es que lo <strong>TOLERE</strong> en su espacio.</div>
+                    </div>
+                    
+                    <div class="script-block pink">
+                        <p>Vamos a usar lo que yo llamo el <strong>"plato de aprendizaje"</strong>. Vais a coger un platito pequeño, vacío, y lo vais a poner al lado de su plato principal.</p>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <div class="quote-text">Le vais a decir con voz súper tranquila: <strong>"Cariño, si no quieres el brócoli hoy, no pasa nada, ponlo en este platito de aquí".</strong></div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title">✨ ¡BUM! MAGIA</div>
+                        <div class="highlight-text">¡Le estáis dando el control! Y cuando un niño siente que tiene el control de su cuerpo, baja sus defensas. La presión desaparece de la mesa.</div>
+                    </div>
+                    
+                    <div class="script-block pink">
+                        <p>Dejad que lo coja con las manos para apartarlo, que lo toque, que lo huela, que se manche los dedos. Recordad esta frase clínica: <strong>Si no permite que un alimento le toque la mano, jamás va a permitir que le toque la lengua. Tocar es el primer paso de la digestión.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: TRUCO 2 -->
+        <div class="slide" data-section="Truco 2: Pausas de Oro">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon blue">📚</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">TRUCO 2: Las Pausas de Oro</div>
+                        <div class="slide-subtitle">Cuentos que conectan</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="trick-card">
+                        <span class="trick-number">2</span>
+                        <span class="trick-title">Las Pausas de Oro</span>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Cambiamos de escenario. Nos vamos a la cama, momento del cuento.</p>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Veo a muchísimas familias frustradas porque el peque está en lo que yo llamo <strong>"Modo Conejo"</strong>: pasa las páginas del libro a la velocidad de la luz, sin mirar los dibujos, y acaba tirando el cuento.</p>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>¿Y qué hacemos nosotras para frenarle? Convertimos el cuento en un examen sorpresa: <em>"A ver, ¿qué es esto? ¡Venga, di PERRO! ¿Dónde está el sol? ¿De qué color es?"</em></p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title">❌ EL PROBLEMA</div>
+                        <div class="highlight-text">El niño se agobia porque siente la exigencia. Parece un examen del colegio, no un juego.</div>
+                    </div>
+                    
+                    <div class="highlight-box green">
+                        <div class="highlight-title">✅ LA SOLUCIÓN</div>
+                        <div class="highlight-text">A partir de hoy, vais a <strong>olvidar el texto del libro.</strong> No lo leáis. Vais a narrar el dibujo con muchísima emoción, exagerando: <em>"¡Guauuu, mira qué perro más gigante!"</em> o <em>"¡Pum! ¡Se ha caído la vaca!"</em></div>
+                    </div>
+                    
+                    <div class="highlight-box blue">
+                        <div class="highlight-title">⏱️ LA PAUSA DE 10 SEGUNDOS</div>
+                        <div class="highlight-text">Y justo después de esa frase, vais a aplicar <strong>la pausa de 10 segundos.</strong> Os calláis, le miráis a los ojos con cara de expectación, y contáis mentalmente: <strong>1... 2... 3... hasta 10.</strong></div>
+                    </div>
+                    
+                    <div class="script-block blue">
+                        <p>Dadle ese silencio absoluto para que su cerebro procese lo que ha escuchado, os mire buscando vuestra reacción, o intente hacer un sonido.</p>
+                    </div>
+                    
+                    <div class="highlight-box purple">
+                        <div class="highlight-title">💫 LA MAGIA</div>
+                        <div class="highlight-text">Ahí, en esa maravillosa pausa, es donde nace la intención de comunicarse. <strong>Le estáis cediendo su turno de palabra.</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: TRUCO 3 -->
+        <div class="slide" data-section="Truco 3: La Brújula">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon green">🧭</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">TRUCO 3: La Brújula</div>
+                        <div class="slide-subtitle">Basta de comparaciones tóxicas</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="trick-card">
+                        <span class="trick-number">3</span>
+                        <span class="trick-title">La Brújula (Basta de comparaciones tóxicas)</span>
+                    </div>
+                    
+                    <div class="script-block green">
+                        <p>Y el tercer truco es un cambio de mentalidad para vosotras. Por favor, <strong>dejad de comparar a vuestro hijo con el del parque</strong> que con 18 meses ya recita los números en inglés. Cada neurodesarrollo es un mundo único.</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title">⚠️ PERO ¡OJO!</div>
+                        <div class="highlight-text">Y esto es vital: no comparar no significa esperar de brazos cruzados. Ese <em>"ya hablará"</em> que os dicen es peligrosísimo, porque os hace perder los meses de mayor plasticidad neuronal de vuestro hijo.</div>
+                    </div>
+                    
+                    <div class="script-block green">
+                        <p><strong>No esperéis a que el problema se haga evidente a los 3 años.</strong> Necesitáis una brújula clínica real.</p>
+                    </div>
+                    
+                    <div class="highlight-box green">
+                        <div class="highlight-title">🧭 NECESITÁIS SABER</div>
+                        <div class="highlight-text">Necesitáis saber <strong>dónde estáis hoy</strong> (qué hitos debería estar cumpliendo) para saber exactamente <strong>qué estímulo necesita mañana</strong> para dar el siguiente paso.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: OFERTA ESCALONADA -->
+        <div class="slide" data-section="Oferta Escalonada">
+            <div class="slide-card">
+                <div class="slide-header">
+                    <div class="slide-icon cream">🎁</div>
+                    <div class="slide-title-group">
+                        <div class="slide-title">EL CIERRE - OFERTA ESCALONADA</div>
+                        <div class="slide-subtitle">Conectando con la solución</div>
+                    </div>
+                </div>
+                
+                <div class="script-content">
+                    <div class="script-block cream">
+                        <p>Familias... mi compromiso aquí, cada semana, es daros luz y ayudaros. Pero el compromiso final en casa, día a día, lo tenéis con ellos.</p>
+                    </div>
+                    
+                    <div class="script-block cream">
+                        <p>Yo quiero seguir llevando de la mano a muchas más 'Lucías'. Quiero ponéroslo infinitamente fácil para que no estéis solas en esto. Así que he dejado todo preparado, de forma súper accesible, en el enlace azul que hay en mi perfil de Instagram.</p>
+                    </div>
+                    
+                    <div class="script-block cream">
+                        <p>Ahí tenéis <strong>3 niveles de ayuda.</strong> Solo tenéis que elegir el que necesitéis hoy, sin presiones:</p>
+                    </div>
+                    
+                    <div class="level-card">
+                        <span class="level-badge free">Gratis</span>
+                        <div class="level-content">
+                            <div class="level-title">NIVEL 1: EL REGALO</div>
+                            <div class="level-desc">Para las que queréis esa brújula de la que os hablaba. Es mi <strong>Checklist de Señales de Alerta de 0 a 3 años.</strong> Entráis, ponéis vuestro correo, lo descargáis, marcáis las casillas y salís de dudas hoy mismo sobre si el desarrollo de vuestro peque va bien o necesita un empujoncito. Totalmente gratis.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="level-card">
+                        <span class="level-badge paid">7€</span>
+                        <div class="level-content">
+                            <div class="level-title">NIVEL 2: EL PACK DE 7 EUROS</div>
+                            <div class="level-desc">Para las que habéis flipado con el truco del cuento y queréis aplicarlo esta misma noche. Tenéis ahí mi <strong>Pack "Cuentos que Conectan".</strong> Literalmente, por lo que os cuesta tomaros un café con una tostada, os doy la guía clínica paso a paso y el guion exacto para interactuar en cada cuento, quitaros el agobio y empezar a conectar de verdad.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="level-card">
+                        <span class="level-badge vip">VIP</span>
+                        <div class="level-content">
+                            <div class="level-title">NIVEL 3: LA MASTERCLASS</div>
+                            <div class="level-desc">Y para las que decís <em>"Nuria, voy a por todas, quiero que revisemos el desarrollo completo de mi hijo".</em> El próximo <strong>28 de abril</strong> hago mi gran Masterclass <strong>'Conecta y Habla'</strong> en directo. Van a ser 90 minutos intensivos donde trazaremos el mapa neuroevolutivo real de tu peque. Las plazas vuelan porque quiero que seamos un grupo súper comprometido.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: DESPEDIDA FINAL -->
+        <div class="slide" data-section="Despedida Final">
+            <div class="slide-card final-slide">
+                <div class="final-icon">💫</div>
+                
+                <div class="script-content" style="text-align: left; max-width: 650px; margin: 0 auto;">
+                    <div class="script-block">
+                        <span class="stage-direction">🎭 DESPEDIDA FINAL - MIRANDO FIJO A CÁMARA - TRANSMITE MUCHA PAZ</span>
+                    </div>
+                    
+                    <div class="script-block">
+                        <p>Familias, no dejéis que las pequeñas dudas de hoy se hagan una bola de nieve gigante mañana. El momento de estimular es ahora, y es mucho más fácil de lo que pensáis. Tenéis el enlace en mi perfil esperando.</p>
+                    </div>
+                    
+                    <div class="script-block">
+                        <p>Millones de gracias por dejarme entrar en vuestras casas esta noche. Y sobre todo, gracias por confiarme lo más valioso que tenéis: <strong>el futuro y la voz de vuestros hijos.</strong></p>
+                    </div>
+                    
+                    <div class="script-block">
+                        <p>Un abrazo enorme y apretado. Id a mi perfil, descargad el regalito para empezar... <strong>¡Y nos vemos en vuestro correo en un ratito!</strong></p>
+                    </div>
+                    
+                    <div class="script-block" style="text-align: center; font-size: 20px; font-weight: 700;">
+                        <p>¡Buenas noches y a descansar, que os lo merecéis! <span class="emoji">🌙</span></p>
+                    </div>
+                    
+                    <div class="script-block" style="text-align: center;">
+                        <span class="stage-direction">🎭 FIN DEL DIRECTO - SONRÍE 3 SEGUNDOS Y APAGA</span>
+                    </div>
+                </div>
+                
+                <div class="community-box">
+                    <div class="community-title"><span class="emoji">🧠</span> Únete a la Comunidad Talk About</div>
+                    <div class="community-text">Un espacio donde compartimos, aprendemos y crecemos juntas. ¡Te espero!</div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="mailto:nuriakids.logo@gmail.com" class="social-btn email">✉️ nuriakids.logo@gmail.com</a>
+                    <a href="https://tiktok.com/@nuria_kids" class="social-btn tiktok" target="_blank">🎵 @nuria_kids</a>
+                    <a href="https://instagram.com/@nuria.kids" class="social-btn instagram" target="_blank">📷 @nuria.kids</a>
+                    <a href="https://youtube.com/@talkaboutbynuriakids" class="social-btn youtube" target="_blank">▶️ @talkaboutbynuriakids</a>
+                </div>
+                
+                <div class="closing-quote">
+                    <span class="emoji">🏡👛🤝</span><br><br>
+                    "Juntas, llevamos la Logopedia<br>
+                    a cada casa <span class="emoji">🏡</span>,<br>
+                    a cada bolsillo <span class="emoji">👛</span><br>
+                    y a cada compromiso <span class="emoji">🤝</span>"
+                </div>
+                
+                <div class="contact-box">
+                    <div class="contact-title">📬 Contacto y Redes Sociales</div>
+                    <div class="contact-item"><span>✉️</span> nuriakids.logo@gmail.com</div>
+                    <div class="contact-item"><span>🎵</span> TikTok: @nuria_kids</div>
+                    <div class="contact-item"><span>📷</span> Instagram: @nuria.kids</div>
+                    <div class="contact-item"><span>▶️</span> YouTube: @talkaboutbynuriakids</div>
+                </div>
+                
+                <div class="signature">Con amor, Nuria <span class="emoji">💕</span></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="btn-nav btn-prev" onclick="prevSlide()">← Anterior</button>
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></span>
+        </div>
+        <button class="btn-nav btn-next" onclick="nextSlide()">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sectionIndicator = document.getElementById('sectionIndicator');
+        const progressFill = document.getElementById('progressFill');
+        const currentSlideEl = document.getElementById('currentSlide');
+        
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+        let scrollSpeed = 1.0;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        updateProgress();
+        
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            slides[currentSlideIndex].classList.remove('active');
+            navButtons[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = index;
+            slides[currentSlideIndex].classList.add('active');
+            navButtons[currentSlideIndex].classList.add('active');
+            sectionIndicator.textContent = slides[currentSlideIndex].dataset.section;
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function nextSlide() { goToSlide(currentSlideIndex + 1); }
+        function prevSlide() { goToSlide(currentSlideIndex - 1); }
+        
+        function updateProgress() {
+            const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
+            progressFill.style.width = progress + '%';
+            currentSlideEl.textContent = currentSlideIndex + 1;
+        }
+        
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        }
+        
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+        }
+        
+        function resetTimer() {
+            pauseTimer();
+            seconds = 0;
+            updateTimerDisplay();
+        }
+        
+        function updateTimerDisplay() {
+            const hrs = Math.floor(seconds / 3600).toString().padStart(2, '0');
+            const mins = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `${hrs}:${mins}:${secs}`;
+        }
+        
+        function adjustSpeed(delta) {
+            scrollSpeed = Math.max(0.5, Math.min(2.0, scrollSpeed + delta));
+            document.getElementById('speedValue').textContent = scrollSpeed.toFixed(1) + 'x';
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    prevSlide();
+                    break;
+                case 'Escape':
+                    pauseTimer();
+                    break;
+                case 'Enter':
+                    if (isRunning) pauseTimer();
+                    else startTimer();
+                    break;
+            }
+        });
+        
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('teleprompter-slide', currentSlideIndex);
+        });
+        
+        window.addEventListener('load', () => {
+            const savedSlide = localStorage.getItem('teleprompter-slide');
+            if (savedSlide !== null) goToSlide(parseInt(savedSlide));
+        });
+    </script>
+</body>
+</html>
